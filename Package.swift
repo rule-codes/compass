@@ -11,13 +11,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Compass", targets: ["Compass"]),
-
-        .library(
-            name: "Compass Foundation Integration",
-            targets: ["Compass Foundation Integration"]
-        ),
-        .library(name: "Compass Test Support", targets: ["Compass Test Support"]),
+        .library(name: "Compass", targets: ["Compass"])
     ],
     traits: [
         .trait(name: "Cyclic", description: "Cyclic integration"),
@@ -27,7 +21,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/cyclic", branch: "main"),
         .package(url: "https://github.com/rule-codes/facet", branch: "main"),
-
     ],
     targets: [
         .target(
@@ -48,30 +41,14 @@ let package = Package(
                     package: "facet",
                     condition: .when(traits: ["Facet"])
                 ),
-
             ],
             path: "Sources/Compass"
         ),
 
-        .target(
-            name: "Compass Foundation Integration",
-            dependencies: [
-                .target(name: "Compass")
-            ],
-            path: "Sources/Compass Foundation Integration"
-        ),
-        .target(
-            name: "Compass Test Support",
-            dependencies: [
-                .target(name: "Compass")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Compass Tests",
             dependencies: [
-                .target(name: "Compass"),
-                .target(name: "Compass Test Support"),
+                .target(name: "Compass")
             ],
             path: "Tests/Compass Tests"
         ),
