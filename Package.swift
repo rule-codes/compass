@@ -26,21 +26,9 @@ let package = Package(
         .target(
             name: "Compass",
             dependencies: [
-                .product(
-                    name: "Ordinal",
-                    package: "ordinal",
-                    condition: .when(traits: ["Cyclic"])
-                ),
-                .product(
-                    name: "Cyclic",
-                    package: "cyclic",
-                    condition: .when(traits: ["Cyclic"])
-                ),
-                .product(
-                    name: "Facet",
-                    package: "facet",
-                    condition: .when(traits: ["Facet"])
-                ),
+                .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Cyclic", package: "cyclic"),
+                .product(name: "Facet", package: "facet"),
             ],
             path: "Sources/Compass"
         ),
@@ -48,21 +36,10 @@ let package = Package(
         .testTarget(
             name: "Compass Tests",
             dependencies: [
-                .target(name: "Compass")
+                .target(name: "Compass"),
+                .product(name: "Facet", package: "facet"),
             ],
             path: "Tests/Compass Tests"
-        ),
-        .testTarget(
-            name: "Compass Facet Tests",
-            dependencies: [
-                .target(name: "Compass"),
-                .product(
-                    name: "Facet",
-                    package: "facet",
-                    condition: .when(traits: ["Facet"])
-                ),
-            ],
-            path: "Tests/Compass Facet Tests"
         ),
     ],
     swiftLanguageModes: [.v6]

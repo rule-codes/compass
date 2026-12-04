@@ -111,7 +111,7 @@ extension Compass::Compass.Cardinal: Swift::Hashable {}
                 case .west: 3
                 }
 
-            return Cyclic.Group.Static<4>.Element(__unchecked: Ordinal(rank))
+            return Cyclic.Group.Static<4>.Element(wrapping: Ordinal(rank))
         }
 
         @inlinable
