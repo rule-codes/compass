@@ -1,6 +1,6 @@
 # compass
 
-Use this package when a value is one of the four compass bearings, such as a heading on a grid or the side of a tile, and you need to turn it a quarter step or reverse it. Start from `Compass.Cardinal`. With the `Cyclic` trait a bearing converts to and from an element of the cyclic group of order 4, so you can do rotation arithmetic. With the `Facet` trait it converts to and from `Facet<2>`, a side of a rectangle. For a sense along a single axis, such as left or right, use swift-direction. For a side of a box in any number of dimensions, use swift-facet.
+Use this package when a value is one of the four compass bearings, such as a heading on a grid or the side of a tile, and you need to turn it a quarter step or reverse it. Start from `Compass.Cardinal`. With the `Cyclic` trait a bearing converts to and from an element of the cyclic group of order 4, so you can do rotation arithmetic. With the `Facet` trait it converts to and from `Facet<2>`, a side of a rectangle. For a sense along a single axis, such as left or right, use direction. For a side of a box in any number of dimensions, use facet.
 
 ## Laws
 
