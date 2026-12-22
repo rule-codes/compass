@@ -67,21 +67,6 @@ extension Compass.Cardinal {
     }
 
     @inlinable
-    public static func <= (lhs: Compass.Cardinal, rhs: Compass.Cardinal) -> Bool {
-        lhs._rank <= rhs._rank
-    }
-
-    @inlinable
-    public static func > (lhs: Compass.Cardinal, rhs: Compass.Cardinal) -> Bool {
-        lhs._rank > rhs._rank
-    }
-
-    @inlinable
-    public static func >= (lhs: Compass.Cardinal, rhs: Compass.Cardinal) -> Bool {
-        lhs._rank >= rhs._rank
-    }
-
-    @inlinable
     public func hash(into hasher: inout Hasher) {
         hasher.combine(_rank)
     }
