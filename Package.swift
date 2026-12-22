@@ -36,8 +36,7 @@ let package = Package(
         .testTarget(
             name: "Compass Tests",
             dependencies: [
-                .target(name: "Compass"),
-                .product(name: "Facet", package: "facet"),
+                .target(name: "Compass")
             ],
             path: "Tests/Compass Tests"
         ),
