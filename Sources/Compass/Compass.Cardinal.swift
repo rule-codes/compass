@@ -88,15 +88,12 @@ extension Compass::Compass.Cardinal: Swift::Hashable {}
 
         @inlinable
         public var cyclic: Cyclic.Group.Static<4>.Element {
-            let rank: UInt =
-                switch self {
-                case .north: 0
-                case .east: 1
-                case .south: 2
-                case .west: 3
-                }
-
-            return Cyclic.Group.Static<4>.Element(wrapping: Ordinal(rank))
+            switch self {
+            case .north: .zero
+            case .east: .one
+            case .south: .one + .one
+            case .west: .one.inverse
+            }
         }
 
         @inlinable
