@@ -9,6 +9,7 @@ extension `Compass Comparison Tests` {
         @Test
         func `cardinal directions retain compass ordering`() {
             #expect(Compass.Cardinal.allCases.sorted() == Compass.Cardinal.allCases)
+            #expect([Compass.Cardinal.west, .south, .east, .north].sorted() == [.north, .east, .south, .west])
         }
     }
 }
