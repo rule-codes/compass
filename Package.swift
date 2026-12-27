@@ -26,9 +26,9 @@ let package = Package(
         .target(
             name: "Compass",
             dependencies: [
-                .product(name: "Ordinal", package: "ordinal"),
-                .product(name: "Cyclic", package: "cyclic"),
-                .product(name: "Facet", package: "facet"),
+                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["Cyclic"])),
+                .product(name: "Cyclic", package: "cyclic", condition: .when(traits: ["Cyclic"])),
+                .product(name: "Facet", package: "facet", condition: .when(traits: ["Facet"])),
             ],
             path: "Sources/Compass"
         ),
