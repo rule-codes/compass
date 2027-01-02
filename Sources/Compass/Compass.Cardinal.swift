@@ -91,8 +91,8 @@ extension Compass::Compass.Cardinal: Swift::Hashable {}
             switch self {
             case .north: .zero
             case .east: .one
-            case .south: .one + .one
-            case .west: .one.inverse
+            case .south: 2
+            case .west: 3
             }
         }
 
